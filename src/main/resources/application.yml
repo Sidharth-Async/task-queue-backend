@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/taskdb
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # We will use this to generate the table initially, then switch to 'validate' later
+    show-sql: true # Essential for debugging the SKIP LOCKED query later
+    properties:
+      hibernate:
+        format_sql: true
