@@ -1,7 +1,9 @@
 package com.distributed.taskqueue.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -13,6 +15,8 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "tasks")
 public class Task {
     @Id
@@ -32,7 +36,8 @@ public class Task {
     private Status status = Status.PENDING;
 
     @CreationTimestamp
-    @Column(updatable = false)
+    //@UpdateTimestamp
+    //@Column(updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
