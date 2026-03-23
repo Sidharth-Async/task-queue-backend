@@ -6,6 +6,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -45,5 +46,11 @@ public class TaskService {
             task.setStatus(Task.Status.COMPLETED);
             taskRepository.save(task);
         });
+    }
+
+    @Transactional
+    public int resetStuckTasks(int minutesOld) {
+        LocalDateTime threshold = LocalDateTime.now().minusMinutes(minutesOld);
+        return taskRepository.resetStuckTasks(threshold);
     }
 }

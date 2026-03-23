@@ -20,7 +20,7 @@ public class TaskWorker {
         this.taskRepository = taskRepository;
     }
 
-    @Scheduled(fixedRate = 30000)
+    @Scheduled(fixedRate = 2000)
     public void worker (){
         log.info("Worker checking for new tasks...");
         Optional<Task> optionalTask = taskservice.fetchNextTask();
@@ -43,7 +43,7 @@ public class TaskWorker {
             Thread.currentThread().interrupt();
         }
     }
-    @Scheduled(fixedRate = 30000)
+    @Scheduled(fixedRate = 60000)
     @Transactional
     public void ghostProcessTask(){
         log.info("Ghost Process Task");
