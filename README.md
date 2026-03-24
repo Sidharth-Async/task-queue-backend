@@ -3,8 +3,8 @@
 A high-performance backend system for managing asynchronous job processing.
 
 ## 🛠 Tech Stack
-- **Language:** Java 21
-- **Framework:** Spring Boot 3.x
+- **Language:** Java 25
+- **Framework:** Spring Boot 4.x
 - **Database:** PostgreSQL (Dockerized)
 - **Architecture:** Layered (Controller -> Service -> Repository)
 
