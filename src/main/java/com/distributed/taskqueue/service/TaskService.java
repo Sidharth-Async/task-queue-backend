@@ -30,13 +30,15 @@ public class TaskService {
     //Method 2: fetchNextTask
     @Transactional
     public Optional<Task> fetchNextTask() {
-        Optional<Task> optionalTask = taskRepository.findFirstByStatusOrderByCreatedAtAsc(Task.Status.PENDING);
-        if (optionalTask.isPresent()) {
-            Task task = optionalTask.get();
+        Optional<Task> taskOpt = taskRepository.findNextPendingTaskAndLock();
+
+        if (taskOpt.isPresent()) {
+            Task task = taskOpt.get();
             task.setStatus(Task.Status.PROCESSING);
-            return Optional.of(taskRepository.save(task));
+            taskRepository.save(task);
         }
-        return Optional.empty();
+
+        return taskOpt;
     }
 
     //Method 3: completeTask

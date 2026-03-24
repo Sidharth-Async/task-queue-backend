@@ -12,7 +12,8 @@ import java.util.UUID;
 
 public interface TaskRepository extends JpaRepository<Task, UUID> {
 
-    Optional<Task> findFirstByStatusOrderByCreatedAtAsc(Task.Status status);
+    @Query(value = "SELECT * FROM tasks WHERE status = 'PENDING' ORDER BY created_at ASC LIMIT 1 FOR UPDATE SKIP LOCKED", nativeQuery = true)
+    Optional<Task> findNextPendingTaskAndLock();
 
     @Modifying
     @Query("UPDATE Task t SET t.status = 'PENDING' " +
